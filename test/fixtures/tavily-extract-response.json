@@ -1,0 +1,22 @@
+{
+  "results": [
+    {
+      "url": "https://arxiv.org/abs/2309.15217",
+      "raw_content": "RAGAS: Automated Evaluation of Retrieval Augmented Generation\n\nAbstract\nWe introduce RAGAS (Retrieval Augmented Generation Assessment), a framework for reference-free evaluation of RAG pipelines. Unlike previous evaluation frameworks that require expensive human annotations, RAGAS leverages LLMs themselves to provide the required ground truth. Our framework measures four key dimensions: answer faithfulness, answer relevance, context recall, and context precision.\n\n1. Introduction\nRetrieval Augmented Generation (RAG) has emerged as a popular paradigm for building knowledge-intensive NLP applications. By augmenting language model generation with retrieved documents, RAG systems can produce more factual and up-to-date responses...\n\n2. Evaluation Metrics\nWe propose the following metrics for RAG evaluation:\n- Faithfulness: measures factual consistency of the answer with the retrieved context\n- Answer Relevance: measures how pertinent the generated answer is to the question\n- Context Recall: measures how well the retrieved context aligns with the ground truth answer\n- Context Precision: measures the signal-to-noise ratio of the retrieved context"
+    },
+    {
+      "url": "https://arxiv.org/abs/2309.01431",
+      "raw_content": "Benchmarking Large Language Models in Retrieval-Augmented Generation\n\nAbstract\nThis paper presents a systematic investigation into how Retrieval-Augmented Generation affects Large Language Model performance. We evaluate four key abilities: noise robustness, negative rejection, information integration, and counterfactual robustness.\n\nOur benchmark, RGB (RAG Benchmark), consists of 300 questions across multiple domains. We find that current LLMs struggle with noise robustness and negative rejection, but show strong performance on information integration tasks when given high-quality retrieved documents."
+    },
+    {
+      "url": "https://dl.acm.org/doi/10.1145/3589334.3645643",
+      "raw_content": "Evaluating Correctness and Faithfulness of Instruction-Following Models for Question Answering\n\nWe present EvalQA, a comprehensive benchmark for evaluating instruction-following models on question answering tasks with particular focus on RAG scenarios. The benchmark includes 5,000 question-answer pairs across 10 domains, with human-verified ground truth annotations.\n\nKey findings:\n1. Models with RAG achieve 23% higher factual accuracy compared to closed-book baselines\n2. Faithfulness metrics correlate strongly (r=0.78) with human judgments of answer quality\n3. Context window size significantly impacts performance on multi-hop questions"
+    }
+  ],
+  "failed_results": [
+    {
+      "url": "https://ieeexplore.ieee.org/document/10234567",
+      "error": "timeout"
+    }
+  ]
+}

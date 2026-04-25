@@ -1,0 +1,47 @@
+{
+  "query": "retrieval augmented generation evaluation benchmarks RAG datasets",
+  "results": [
+    {
+      "title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+      "url": "https://arxiv.org/abs/2309.15217",
+      "content": "We introduce RAGAS, a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines. RAGAS provides metrics that can evaluate different aspects of RAG pipelines without requiring ground truth human annotations.",
+      "score": 0.95,
+      "published_date": "2023-09-27"
+    },
+    {
+      "title": "Benchmarking Large Language Models in Retrieval-Augmented Generation",
+      "url": "https://arxiv.org/abs/2309.01431",
+      "content": "We systematically investigate the impact of Retrieval-Augmented Generation on Large Language Models, examining both the quality of retrieved documents and the LLM's ability to use them.",
+      "score": 0.92,
+      "published_date": "2023-09-04"
+    },
+    {
+      "title": "RAG vs Fine-tuning: Pipelines, Tradeoffs, and a Case Study on Agriculture",
+      "url": "https://arxiv.org/abs/2401.08406",
+      "content": "This paper compares RAG and fine-tuning approaches for domain-specific tasks, providing evaluation across multiple benchmarks including accuracy, faithfulness, and answer relevance.",
+      "score": 0.88,
+      "published_date": "2024-01-16"
+    },
+    {
+      "title": "Evaluating Correctness and Faithfulness of Instruction-Following Models",
+      "url": "https://dl.acm.org/doi/10.1145/3589334.3645643",
+      "content": "We present a comprehensive evaluation framework for instruction-following models with specific attention to RAG systems, measuring both correctness and faithfulness dimensions.",
+      "score": 0.85,
+      "published_date": "2024-03-12"
+    },
+    {
+      "title": "IEEE Transactions on Neural Networks and Learning Systems",
+      "url": "https://ieeexplore.ieee.org/document/10234567",
+      "content": "A survey of evaluation methodologies for neural information retrieval systems, covering both sparse and dense retrieval approaches with standard benchmark datasets.",
+      "score": 0.79,
+      "published_date": "2024-02-01"
+    },
+    {
+      "title": "Unrelated result from random website",
+      "url": "https://randomwebsite.com/rag-article",
+      "content": "Some unrelated content about RAG that is not from a trusted site.",
+      "score": 0.55,
+      "published_date": "2024-01-01"
+    }
+  ]
+}
