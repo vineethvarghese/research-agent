@@ -2,7 +2,7 @@
 
 ## Overview
 
-A command-line TypeScript agent that turns a research topic into a short, source-grounded Markdown article. Given a topic, it filters Tavily search results through a two-stage reputability check (fast blocklist of known blog/social platforms, then an LLM classifier that labels each surviving URL as reputable/blog/news/other and drops non-reputable ones), scores the reputable survivors by counting distinct source domains, automatically refines weak queries via Claude when fewer than 6 unique reputable domains appear, extracts full text from matched sources, and writes a roughly 500-word Markdown article with inline citations. See [DESIGN.md](DESIGN.md) for the full architecture, sequence diagrams, and module contracts.
+A command-line TypeScript agent that turns a research topic into a short, source-grounded Markdown article. Given a topic, it filters Tavily search results through a two-stage reputability check (fast blocklist of known blog/social platforms, then an LLM classifier that labels each surviving URL as reputable/blog/news/other and drops non-reputable ones), scores the reputable survivors by counting distinct source domains, automatically refines weak queries via Claude when fewer than 3 unique reputable domains appear, extracts full text from matched sources, and writes a roughly 1000-word Markdown article with inline citations. See [DESIGN.md](DESIGN.md) for the full architecture, sequence diagrams, and module contracts.
 
 ## Prerequisites
 
@@ -42,12 +42,12 @@ Reputability filter: 1 blocklisted, 5 classified reputable, 5 kept.
 Scoring results (distinct reputable source domains):
   arxiv.org  : 2 URLs
   nature.com : 1 URL
-Total: 2 distinct domains (threshold 6). Score below threshold.
+Total: 2 distinct domains (threshold 3). Score below threshold.
 
 Refining query (retry 1/3)...
 ...
 Reputability filter: 0 blocklisted, 8 classified reputable, 8 kept.
-Total: 6 distinct domains (threshold 6). Threshold met.
+Total: 3 distinct domains (threshold 3). Threshold met.
 
 Extracting text from matched URLs...
 Writing article...
@@ -72,7 +72,7 @@ Each run writes to a per-topic folder named after a slug of the topic. Running o
 ```
 output/
   <topic-slug>/
-    article.md              # the generated ~500-word Markdown article (includes inline [1], [2] citations)
+    article.md              # the generated ~1000-word Markdown article (includes inline [1], [2] citations)
     sources.json            # metadata for each matched source (url, title, site, points)
     llm-audit.jsonl         # one JSON line per LLM call (for reproducibility)
     llm-audit.txt           # human-readable formatted log of every LLM call
@@ -96,7 +96,7 @@ Before scoring, results are filtered through a two-stage reputability check:
 1. **Fast blocklist** — URLs whose registrable domain matches a known blog or social platform (e.g. `medium.com`, `reddit.com`) are dropped immediately.
 2. **LLM classifier** — surviving URLs are sent to Claude, which labels each as `reputable`, `blog`, `news`, or `other`. Only `reputable` URLs proceed to scoring.
 
-The threshold is **6 distinct reputable source domains** (configurable via `MIN_POINTS` in `src/config.ts` — currently set to 6 after the reputability filter was added; the older pre-filter default was 3). If a search returns fewer than 6 unique reputable domains, the agent asks Claude for a refined query and retries — up to 3 times. After exhausting retries, it prompts whether to proceed with the weak results or abort. If scoring fails repeatedly, inspect `search-audit.jsonl` (or the more readable `search-audit.txt`) to see which domains Tavily returned and how they were classified.
+The threshold is **3 distinct reputable source domains** (configurable via `MIN_POINTS` in `src/config.ts`). If a search returns fewer than 3 unique reputable domains, the agent asks Claude for a refined query and retries — up to 3 times. After exhausting retries, it prompts whether to proceed with the weak results or abort. If scoring fails repeatedly, inspect `search-audit.jsonl` (or the more readable `search-audit.txt`) to see which domains Tavily returned and how they were classified.
 
 ## Development
 
