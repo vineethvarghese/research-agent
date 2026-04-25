@@ -98,6 +98,23 @@ Before scoring, results are filtered through a two-stage reputability check:
 
 The threshold is **3 distinct reputable source domains** (configurable via `MIN_POINTS` in `src/config.ts`). If a search returns fewer than 3 unique reputable domains, the agent asks Claude for a refined query and retries — up to 3 times. After exhausting retries, it prompts whether to proceed with the weak results or abort. If scoring fails repeatedly, inspect `search-audit.jsonl` (or the more readable `search-audit.txt`) to see which domains Tavily returned and how they were classified.
 
+## Configuration
+
+All tuneable knobs live as named exports in [`src/config.ts`](src/config.ts). Edit the file and re-run — there are no env-var overrides for these. The most commonly adjusted values:
+
+| Constant                     | Default            | Purpose                                                                  |
+| ---------------------------- | ------------------ | ------------------------------------------------------------------------ |
+| `MIN_POINTS`                 | `3`                | Distinct reputable domains required before scoring passes                |
+| `MAX_RETRIES`                | `3`                | Query-refinement attempts before prompting to proceed with weak results  |
+| `ARTICLE_TARGET_WORDS`       | `1000`             | Target length passed to the article-writing prompt                       |
+| `ANTHROPIC_MODEL`            | `claude-sonnet-4-6`| Model used for all LLM calls                                             |
+| `TAVILY_SEARCH_DEPTH`        | `advanced`         | Tavily search depth (`basic` is cheaper but returns less)                |
+| `TAVILY_MAX_RESULTS`         | `10`               | Max results per Tavily search call                                       |
+| `EXTRACT_TEXT_TRUNCATE_CHARS`| `8000`             | Max chars kept per extracted document when assembling the article prompt |
+| `OUTPUT_DIR`                 | `output`           | Root directory for per-topic output folders                              |
+| `BLOG_DOMAIN_BLOCKLIST`      | (see file)         | Registrable domains dropped before LLM reputability classification       |
+| `AUDIT_WRAP_WIDTH`           | `100`              | Soft wrap column for the human-readable `.txt` audit sidecars            |
+
 ## Development
 
 ```bash
