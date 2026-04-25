@@ -1,8 +1,5 @@
 # Research Agent — Design Document
 
-Status: Proposed (Week 3)
-Owner-approved decisions incorporated as fixed constraints.
-Author: Principal Engineer review pass.
 
 ---
 
@@ -44,8 +41,8 @@ $ export TAVILY_API_KEY=tvly-...
 $ export ANTHROPIC_API_KEY=sk-ant-...
 $ npx tsx src/index.ts   # or: npm start
 
-Research Agent (Week 3)
------------------------
+Research Agent
+--------------
 Topic (blank to quit) > retrieval augmented generation evaluation benchmarks
 
 Crafting search query...
@@ -1096,7 +1093,7 @@ Env vars (read via `process.env`):
 ## 11. Directory layout
 
 ```
-Week3/
+ResearchAgent/
 ├── DESIGN.md                  (this file)
 ├── README.md                  (written by DE later; usage + env var setup)
 ├── package.json
@@ -1136,7 +1133,7 @@ Week3/
         └── run-<timestamp>.log     (search queries tried + per-retry scores)
 ```
 
-Workflow docs (process, approvals) will be added as `Week3/PROCESS.md` when DE onboards; not in scope of this design doc.
+Workflow docs (process, approvals) will be added as `PROCESS.md` when DE onboards; not in scope of this design doc.
 
 ---
 

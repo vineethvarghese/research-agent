@@ -1,0 +1,11 @@
+node_modules/
+output/
+dist/
+.DS_Store
+*.log
+*.tsbuildinfo
+.env
+.env.local
+coverage/
+.idea/
+env

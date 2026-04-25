@@ -1,4 +1,4 @@
-# Research Agent (Week 3)
+# Research Agent
 
 ## Overview
 
@@ -14,7 +14,7 @@ A command-line TypeScript agent that turns a research topic into a short, source
 ## Setup
 
 ```bash
-cd Week3
+cd ResearchAgent
 npm install
 export TAVILY_API_KEY="tvly-..."
 export ANTHROPIC_API_KEY="sk-ant-..."
@@ -31,8 +31,8 @@ npm start
 The agent boots once and then runs an interactive loop, prompting for a topic after each article. Submit a blank line to exit cleanly. Type `/clear` at the topic prompt to delete all generated output (after a `[y/N]` confirmation). An error on one topic (API failure, extraction failure, or a "N" at the proceed-anyway prompt) does not kill the session — the agent prints a message and asks for the next topic.
 
 ```
-Research Agent (Week 3)
------------------------
+Research Agent
+--------------
 Topic (blank to quit) > photosynthesis in C4 plants
 
 Crafting search query...
